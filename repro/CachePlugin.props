@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <ProjectCachePlugin Include="$(MSBuildThisFileDirectory)..\plugin\bin\Debug\net472\LoggingCachePlugin.dll" />
+    <!-- Graph build: building a project builds the Build target of its references first. -->
+    <ProjectReferenceTargets Include="Build" Targets="Build" />
+  </ItemGroup>
+</Project>

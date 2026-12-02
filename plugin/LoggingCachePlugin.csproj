@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <MSBuildBin>$(MSBuildBinPath)</MSBuildBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile against the MSBuild that runs the repro. -->
+    <Reference Include="$(MSBuildBin)\Microsoft.Build.dll" Private="false" />
+    <Reference Include="$(MSBuildBin)\Microsoft.Build.Framework.dll" Private="false" />
+  </ItemGroup>
+</Project>

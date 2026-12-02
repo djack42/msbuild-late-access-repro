@@ -1,0 +1,12 @@
+<Project DefaultTargets="Build">
+  <Import Project="CachePlugin.props" />
+  <ItemGroup>
+    <ProjectReference Include="P.proj" />
+  </ItemGroup>
+  <Target Name="Build">
+    <!-- Many reads in a burst: their reports queue on the sandbox pipe. -->
+    <Exec Command="type &quot;$(MSBuildThisFileDirectory)files\*.txt&quot; &gt; nul 2&gt;&amp;1" />
+    <!-- Q blocks; the node starts a new request for P (configuration already built). -->
+    <MSBuild Projects="P.proj" Targets="Extra" />
+  </Target>
+</Project>
