@@ -1,37 +1,55 @@
-# File accesses attributed to the wrong request with `-reportfileaccesses`
+# `-reportfileaccesses`: file accesses reported under the wrong request, or dropped
 
-Repro for an MSBuild issue: with `-graph -reportfileaccesses`, a file access made while request Q runs on a node can be reported to project cache plugins as made by another request, here a later request for project P, which had already finished.
+Repro for MSBuild issues: with `-graph -reportfileaccesses`, a file access made while request Q runs on a node can be reported to project cache plugins under another request, or not at all, when Q blocks on another project.
 
-## Run
+## What it does
 
-Windows, Visual Studio 2026 (MSBuild 18.x, .NET Framework):
+`repro.ps1` builds `plugin\LoggingCachePlugin.csproj`, a project cache plugin that is never a hit. It logs, in order:
+- each `HandleFileAccess` with the request it receives;
+- each `HandleProjectFinishedAsync`;
+- `EndBuildAsync`, as `END`.
+
+It then builds `repro\Q.proj` with `-graph -reportfileaccesses -m:<NodeCount>`:
+
+- `P.proj` and `S.proj` build first, as graph dependencies of `Q.proj`.
+- `Q.proj` runs `type files\*.txt`: 3,000 files, so 6,000 accesses (an enumeration probe and a read per file), all made by Q's `type` process.
+- Then Q calls the MSBuild task on P or S (`-BlockOn`) for a target that project has not built, `Extra`, which runs `ping` for about 3 s. Q blocks, and the new request runs on the node that built that project.
+- `-HandlerDelayUs` makes the plugin spend that long in each `HandleFileAccess` call (a busy wait), as a plugin does under load. MSBuild calls it on the thread that reads the node's sandbox pipe, so reports queue behind it.
+
+For each run, the script prints:
+- the 6,000 accesses, by the request they were reported under;
+- how many were never reported (`dropped`);
+- the reports delivered after `END`;
+- the node of each request, from the build log.
 
 ```powershell
-.\repro.ps1 -Runs 3 -HandlerDelayMs 5
+.\repro.ps1 -Runs 10 -BlockOn P -NodeCount 1 -HandlerDelayUs 5000
+.\repro.ps1 -Runs 10 -BlockOn S -NodeCount 2 -HandlerDelayUs 5000
 ```
 
-`repro.ps1` builds `plugin\LoggingCachePlugin.csproj` (a project cache plugin that is never a hit and logs each `HandleFileAccess` with the request it gets, and each `HandleProjectFinishedAsync`), then builds `repro\Q.proj` with `-graph -reportfileaccesses -m:1`:
+## Results
 
-- `P.proj` builds first (graph dependency of Q), then its `HandleProjectFinishedAsync` runs.
-- `Q.proj` runs `type files\*.txt` (3,000 files), then calls the MSBuild task on `P.proj` for its `Extra` target. Q blocks, and the node runs a new request for P's configuration.
+MSBuild 18.12.3.55912 (Visual Studio 2026, .NET Framework, x64), Windows 11, full output in `sweep-results.txt`:
 
-Every read of `files\*.txt` is made by Q's `type` process, so every one should be attributed to `Q.proj [Build]`.
+| Setup | Delay | Runs | Q's accesses |
+|---|---|---|---|
+| `-m:1`, Q blocks on P | 0 | 20 | all reported under Q |
+| `-m:1`, Q blocks on P | 2 ms | 10 | 9 runs: 2–3 reported under `P.proj [Extra]` |
+| `-m:1`, Q blocks on P | 5 ms | 10 | 10 runs: 2–5 reported under `P.proj [Extra]` |
+| `-m:2`, Q blocks on S | 0 | 20 | all reported under Q |
+| `-m:2`, Q blocks on S, `S [Extra]` on Q's node | 2–5 ms | 10 | 10 runs: 1–5 reported under `S.proj [Extra]` |
+| `-m:2`, Q blocks on S, `S [Extra]` on the other node | 2–5 ms | 10 | 10 runs: 2–5 never reported |
 
-## Result (MSBuild 18.12.3)
+The misattributed accesses are the last ones of the `type` process. For example (`-m:1`):
 
 ```
-run 1: reads of files\*.txt by attributed request: P.proj [Extra]=6, Q.proj [Build]=5994 (of 6000); finished in order: P.proj [Build], Q.proj [Build]
-run 2: reads of files\*.txt by attributed request: P.proj [Extra]=3, Q.proj [Build]=5997 (of 6000); finished in order: P.proj [Build], Q.proj [Build]
-```
-
-The last reads of the `type` process (pid 3448 below) go to `P.proj [Extra]`:
-
-```
-01:48:39.5177371 ACCESS   Q.proj [Build] Read pid=3448 <repo>\repro\files\f996.txt
-01:48:39.5328845 ACCESS   P.proj [Extra] EnumerationProbe pid=3448 <repo>\repro\files\f997.txt
-01:48:39.5481608 ACCESS   P.proj [Extra] Read pid=3448 <repo>\repro\files\f997.txt
+ACCESS   Q.proj [Build] Read pid=3448 <repo>\repro\files\f996.txt
+ACCESS   P.proj [Extra] EnumerationProbe pid=3448 <repo>\repro\files\f997.txt
+ACCESS   P.proj [Extra] Read pid=3448 <repo>\repro\files\f997.txt
 ...
-01:48:39.6101440 ACCESS   P.proj [Extra] Read pid=3448 <repo>\repro\files\f999.txt
+ACCESS   P.proj [Extra] Read pid=3448 <repo>\repro\files\f999.txt
 ```
 
-`-HandlerDelayMs` makes the plugin spend that long in each `HandleFileAccess`, as a real plugin does under load. With `-HandlerDelayMs 0`, 5 runs out of 5 attribute all reads to Q on this machine: the window is narrower, not closed.
+P's own build had finished (`HandleProjectFinishedAsync`) before Q started. Without a delay, the window is narrower but not closed: in a large build, a busy plugin or a busy machine makes the reports queue the same way.
+
+In 2 runs with a 5 ms delay, a report reached `HandleFileAccess` after `EndBuildAsync` (`reports after END=1`). With a slower handler (~15 ms per call), one run called `HandleFileAccess` after `EndBuildAsync` had closed the plugin's log, and the build process crashed.

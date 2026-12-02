@@ -1,0 +1,82 @@
+sweep started 2026-12-02T03:20:54.2710024+01:00
+run 1 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 2 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 3 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 4 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 5 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 6 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 7 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 8 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 9 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 10 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 11 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 12 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 13 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 14 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 15 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 16 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 17 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 18 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 19 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 20 (BlockOn=P, -m:1, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 1 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 2 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 3 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=2, Q.proj [Build]=5998, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 4 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 5 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 6 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 7 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 8 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 9 (BlockOn=P, -m:1, delay 2000 us): P.proj [Extra]=3, Q.proj [Build]=5997, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 10 (BlockOn=P, -m:1, delay 2000 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 1 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=2, Q.proj [Build]=5998, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 2 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 3 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 4 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 5 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 6 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=2, Q.proj [Build]=5998, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 7 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=2, Q.proj [Build]=5998, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 8 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 9 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 10 (BlockOn=P, -m:1, delay 5000 us): P.proj [Extra]=5, Q.proj [Build]=5995, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node2 Q.proj[Build]@node2 P.proj[Extra]@node2
+run 1 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 2 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 3 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 4 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 5 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 6 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 7 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 8 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 9 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 10 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 11 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 12 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 13 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 14 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 15 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 16 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 17 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 18 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 19 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 20 (BlockOn=S, -m:2, delay 0 us): Q.proj [Build]=6000, dropped=0, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 1 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5998, dropped=2, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 2 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, S.proj [Extra]=3, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 3 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, dropped=3, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 4 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5998, dropped=2, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 5 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, S.proj [Extra]=3, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 6 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, dropped=3, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 7 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, S.proj [Extra]=3, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 8 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, dropped=3, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 9 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5996, S.proj [Extra]=4, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 10 (BlockOn=S, -m:2, delay 2000 us): Q.proj [Build]=5997, S.proj [Extra]=3, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 1 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5999, S.proj [Extra]=1, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 2 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5998, S.proj [Extra]=2, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 3 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5995, dropped=5, exit=0, reports after END=1; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 4 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5995, dropped=5, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 5 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5998, dropped=2, exit=0, reports after END=0; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 6 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5998, dropped=2, exit=0, reports after END=1; P.proj[Build]@node2 S.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node3
+run 7 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5998, S.proj [Extra]=2, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 8 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5998, S.proj [Extra]=2, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 9 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5995, S.proj [Extra]=5, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+run 10 (BlockOn=S, -m:2, delay 5000 us): Q.proj [Build]=5998, S.proj [Extra]=2, dropped=0, exit=0, reports after END=0; S.proj[Build]@node2 P.proj[Build]@node3 Q.proj[Build]@node2 S.proj[Extra]@node2
+sweep done 2026-12-02T03:44:34.4732160+01:00

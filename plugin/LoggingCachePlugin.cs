@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -12,15 +13,18 @@ using Microsoft.Build.ProjectCache;
 namespace LateAccessRepro
 {
     // Never a cache hit. Logs, in order, each project finish and each reported file access
-    // with the request MSBuild attributed it to.
+    // with the request MSBuild attributed it to. Keeps logging after EndBuildAsync ("END"),
+    // to show the reports MSBuild still delivers after the end of the build.
     public sealed class LoggingCachePlugin : ProjectCachePluginBase
     {
         private readonly object _lock = new object();
         private StreamWriter _log;
 
-        // REPRO_HANDLER_DELAY_MS: time spent in each HandleFileAccess call, like a plugin under load.
+        // REPRO_HANDLER_DELAY_US: time spent in each HandleFileAccess call, in microseconds, like a plugin under load.
         // MSBuild calls it on the thread that reads the node's sandbox pipe, so reports queue behind it.
-        private readonly int _delayMs = int.TryParse(Environment.GetEnvironmentVariable("REPRO_HANDLER_DELAY_MS"), out int delay) ? delay : 0;
+        // A busy wait: Thread.Sleep(1) waits ~15 ms on Windows.
+        private readonly long _delayTicks =
+            long.TryParse(Environment.GetEnvironmentVariable("REPRO_HANDLER_DELAY_US"), out long delay) ? delay * Stopwatch.Frequency / 1_000_000 : 0;
 
         public override Task BeginBuildAsync(CacheContext context, PluginLoggerBase logger, CancellationToken cancellationToken)
         {
@@ -34,15 +38,18 @@ namespace LateAccessRepro
 
         public override Task EndBuildAsync(PluginLoggerBase logger, CancellationToken cancellationToken)
         {
-            _log?.Dispose();
+            Write("END");
             return Task.CompletedTask;
         }
 
         public override void HandleFileAccess(FileAccessContext fileAccessContext, FileAccessData fileAccessData)
         {
-            if (_delayMs > 0)
+            if (_delayTicks > 0)
             {
-                Thread.Sleep(_delayMs);
+                long start = Stopwatch.GetTimestamp();
+                while (Stopwatch.GetTimestamp() - start < _delayTicks)
+                {
+                }
             }
 
             Write($"ACCESS   {Describe(fileAccessContext)} {fileAccessData.RequestedAccess} pid={fileAccessData.ProcessId} {fileAccessData.Path}");

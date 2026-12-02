@@ -2,11 +2,17 @@
   <Import Project="CachePlugin.props" />
   <ItemGroup>
     <ProjectReference Include="P.proj" />
+    <ProjectReference Include="S.proj" />
   </ItemGroup>
+  <PropertyGroup>
+    <!-- The project Q blocks on: P (default) or S. P and S are independent; with -m:2 they may build on different nodes. -->
+    <BlockOn Condition="'$(BlockOn)' == ''">P</BlockOn>
+  </PropertyGroup>
   <Target Name="Build">
-    <!-- Many reads in a burst: their reports queue on the sandbox pipe. -->
+    <!-- Many reads in a burst: their reports queue on the node's sandbox pipe. -->
     <Exec Command="type &quot;$(MSBuildThisFileDirectory)files\*.txt&quot; &gt; nul 2&gt;&amp;1" />
-    <!-- Q blocks; the node starts a new request for P (configuration already built). -->
-    <MSBuild Projects="P.proj" Targets="Extra" />
+    <!-- Q blocks on a new request for an already built project. It runs on the node that built that project:
+         Q's node if it is the same one, otherwise Q's node runs nothing until Q resumes. -->
+    <MSBuild Projects="$(BlockOn).proj" Targets="Extra" />
   </Target>
 </Project>

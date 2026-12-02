@@ -1,0 +1,12 @@
+<Project DefaultTargets="Build">
+  <Import Project="CachePlugin.props" />
+  <Target Name="Build">
+    <Message Importance="high" Text="S: Build" />
+  </Target>
+  <!-- Not built by P's own request: a later request for P runs it on P's node. -->
+  <Target Name="Extra">
+    <Message Importance="high" Text="S: Extra" />
+    <!-- Lasts ~3 s, so the node runs this request for a while. -->
+    <Exec Command="ping -n 4 127.0.0.1 &gt; nul" />
+  </Target>
+</Project>
