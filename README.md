@@ -1,6 +1,6 @@
 # `-reportfileaccesses`: file accesses reported under the wrong request, or dropped
 
-Repro for MSBuild issues: with `-graph -reportfileaccesses`, a file access made while request Q runs on a node can be reported to project cache plugins under another request, or not at all, when Q blocks on another project.
+Repro for dotnet/msbuild#15741 and dotnet/msbuild#15742: with `-graph -reportfileaccesses`, a file access made while request Q runs on a node can be reported to project cache plugins under another request, or not at all, when Q blocks on another project.
 
 ## What it does
 
